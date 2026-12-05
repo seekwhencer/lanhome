@@ -21,7 +21,7 @@ loadEnv(path.join(scriptDir, '.env.default'));
 loadEnv(path.join(scriptDir, '.env'));
 loadEnv(path.join(scriptDir, '..', '.env'));
 
-const BASE = (process.env.SHOT_BASE_URL || 'http://localhost:3100').replace(/\/+$/, '');
+const BASE = (process.env.SHOT_BASE_URL || 'http://home').replace(/\/+$/, '');
 const OUT = process.env.SHOT_OUT_DIR || './screenshots';
 const VIEWPORT = { width: 1300, height: 1000 };
 const ZOOM = '1.0';
@@ -63,6 +63,23 @@ async function shot(page, file, theme) {
   await scrollToTop(page);
   await page.screenshot({ path: file, fullPage: true });
   log(file);
+}
+
+function linkNode(page, label) {
+  return page.locator('.home-link').filter({
+    has: page.locator('.home-link__label', { hasText: new RegExp(`^${label}$`, 'i') }),
+  });
+}
+
+async function expandLink(page, label) {
+  const node = linkNode(page, label);
+  await node.locator('.home-link__head').click();
+  await node.locator('.home-link__children').first().waitFor({ timeout: 15000 });
+}
+
+async function clickLinkEdit(page, label) {
+  const node = linkNode(page, label);
+  await node.locator('.home-link__actions').first().locator('.home-link__action').first().click();
 }
 
 // Order of the tabs rendered by SettingsPage (TABS in src/pages/SettingsPage.jsx).
@@ -121,19 +138,33 @@ async function authenticate(page) {
     // 2) Authenticate by selecting the first user, then capture the app pages
     await authenticate(page);
 
-    // 3) Home
+    // 3) Home (with the "AI" group expanded)
     await goto(page, BASE + '/home');
     await page.waitForSelector('.home', { timeout: 15000 });
-    await page.waitForTimeout(900);
+    await page.waitForSelector('.home-link__head', { timeout: 15000 });
+    await expandLink(page, 'AI');
+    await page.waitForTimeout(400);
     await shot(page, path.join(OUT, `home-${theme}.png`), theme);
 
-    // 4) Profile
+    // 4) Edit mode via the top-right "Edit" button
+    await page.click('.topnav__edit');
+    await page.waitForSelector('.home-link__actions', { timeout: 15000 });
+    await page.waitForTimeout(400);
+    await shot(page, path.join(OUT, `edit-mode-${theme}.png`), theme);
+
+    // 5) Edit modal for the "AI" link while in edit mode
+    await clickLinkEdit(page, 'AI');
+    await page.waitForSelector('.modal', { timeout: 15000 });
+    await page.waitForTimeout(300);
+    await shot(page, path.join(OUT, `ai-edit-${theme}.png`), theme);
+
+    // 6) Profile
     await goto(page, BASE + '/profile');
     await page.waitForSelector('.settings__container', { timeout: 15000 });
     await page.waitForTimeout(600);
     await shot(page, path.join(OUT, `profile-${theme}.png`), theme);
 
-    // 5) Settings: one screenshot per unlocked tab
+    // 7) Settings: one screenshot per unlocked tab
     await captureSettings(page, theme);
 
     await context.close();
