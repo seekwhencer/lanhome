@@ -14,6 +14,8 @@ serving static files.
 |:---:|:---:|
 | ![Picker (dark)](.docs/screenshots/picker-dark.png) | ![Picker (light)](.docs/screenshots/picker-light.png) |
 | ![Home (dark)](.docs/screenshots/home-dark.png) | ![Home (light)](.docs/screenshots/home-light.png) |
+| ![Edit mode (dark)](.docs/screenshots/edit-mode-dark.png) | ![Edit mode (light)](.docs/screenshots/edit-mode-light.png) |
+| ![Edit link modal (dark)](.docs/screenshots/ai-edit-dark.png) | ![Edit link modal (light)](.docs/screenshots/ai-edit-light.png) |
 | ![Profile (dark)](.docs/screenshots/profile-dark.png) | ![Profile (light)](.docs/screenshots/profile-light.png) |
 | ![Settings: Paths (dark)](.docs/screenshots/settings-paths-dark.png) | ![Settings: Paths (light)](.docs/screenshots/settings-paths-light.png) |
 | ![Settings: System (dark)](.docs/screenshots/settings-system-dark.png) | ![Settings: System (light)](.docs/screenshots/settings-system-light.png) |
