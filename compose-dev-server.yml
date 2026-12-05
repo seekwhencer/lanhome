@@ -1,0 +1,32 @@
+name: lanhome-dev
+
+services:
+  home_server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    image: lanhome_server
+    container_name: lanhome_server
+    restart: unless-stopped
+    working_dir: /app/server
+    command: npm run start
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - /app/server/node_modules
+      - /app/frontend/node_modules
+    ports:
+      - "${SERVER_PORT}:${SERVER_PORT}"
+    environment:
+      - NODE_ENV=development
+      - SERVER_PORT=${SERVER_PORT}
+      - VIRTUAL_HOST=home
+      - VIRTUAL_PORT=${SERVER_PORT}
+      - VITE_ALLOWED_HOSTS=${VITE_ALLOWED_HOSTS}
+
+    networks:
+      - proxy_default  
+    
+networks:
+  proxy_default:
+    external: true

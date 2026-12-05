@@ -1,0 +1,20 @@
+body {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: var(--fs-2xl); }
+h2 { font-size: var(--fs-lg); }
+
+p { margin: 0; }
+
+.mono {
+  font-family: var(--font-mono);
+}

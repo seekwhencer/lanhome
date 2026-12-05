@@ -1,0 +1,15 @@
+{
+  "name": "lanhome-docs",
+  "version": "1.0.0",
+  "description": "Screenshot tooling for the LanHome frontend docs",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "shot.js",
+  "scripts": {
+    "screenshots": "node ./shot.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.64.1"
+  }
+}

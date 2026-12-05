@@ -1,0 +1,18 @@
+{
+  "name": "home",
+  "version": "0.0.1",
+  "description": "",
+  "author": "Matthias Kallenbach | skwncr.net",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js --watch ./index.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "build": "cd ../frontend && npm run build"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "ws": "^8.20.1"
+  }
+}

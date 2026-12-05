@@ -1,0 +1,135 @@
+:root {
+  /* Brand (set from user settings via theme service) */
+  --color-primary: #1059a2;
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 85%, black);
+  --color-primary-active: color-mix(in srgb, var(--color-primary) 70%, black);
+  --color-primary-subtle: color-mix(in srgb, var(--color-primary) 12%, transparent);
+
+  --color-secondary: #60a5fa;
+  --color-secondary-hover: color-mix(in srgb, var(--color-secondary) 85%, black);
+  --color-secondary-active: color-mix(in srgb, var(--color-secondary) 70%, black);
+  --color-secondary-subtle: color-mix(in srgb, var(--color-secondary) 12%, transparent);
+
+  /* Status */
+  --color-success: #1e7e34;
+  --color-error: #b00020;
+  --color-unknown: #8a93a8;
+
+  /* Shape (--radius overridden by user settings) */
+  --radius: 10px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-lg: calc(var(--radius) * 1.4);
+
+  /* Depth */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 14px rgba(16, 24, 40, 0.10);
+  --shadow-lg: 0 12px 30px rgba(16, 24, 40, 0.16);
+
+  /* Layout */
+  --topbar-height: 60px;
+  --content-max-width: 1100px;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Type */
+  --font-sans: "Sofia Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sora: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.6rem, 1.2rem + 2vw, 2.4rem);
+  --fs-3xl: clamp(2rem, 1.4rem + 3vw, 3rem);
+
+  color-scheme: light;
+}
+
+/* Light theme (explicit or default) */
+:root[data-theme="light"] {
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef1f7;
+  --color-text: #1c2333;
+  --color-text-secondary: #55617a;
+  --color-muted: #8a93a8;
+  --color-border: #e2e7f0;
+  --color-border-strong: #cdd5e1;
+
+  --color-primary-subtle: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  --color-secondary-subtle: color-mix(in srgb, var(--color-secondary) 12%, transparent);
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 14px rgba(16, 24, 40, 0.10);
+  --shadow-lg: 0 12px 30px rgba(16, 24, 40, 0.16);
+
+  color-scheme: light;
+}
+
+/* Dark theme (explicit) */
+:root[data-theme="dark"] {
+  --color-bg: #0f1420;
+  --color-surface: #171e2e;
+  --color-surface-alt: #1d2537;
+  --color-text: #e8ecf5;
+  --color-text-secondary: #aab4c8;
+  --color-muted: #768198;
+  --color-border: #28314a;
+  --color-border-strong: #36415e;
+
+  --color-primary-subtle: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  --color-secondary-subtle: color-mix(in srgb, var(--color-secondary) 16%, transparent);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}
+
+/* Auto theme - follows system preference (only when no explicit theme set) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --color-bg: #0f1420;
+    --color-surface: #171e2e;
+    --color-surface-alt: #1d2537;
+    --color-text: #e8ecf5;
+    --color-text-secondary: #aab4c8;
+    --color-muted: #768198;
+    --color-border: #28314a;
+    --color-border-strong: #36415e;
+
+    --color-primary-subtle: color-mix(in srgb, var(--color-primary) 16%, transparent);
+    --color-secondary-subtle: color-mix(in srgb, var(--color-secondary) 16%, transparent);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.5);
+
+    color-scheme: dark;
+  }
+}
+
+/* Default theme when no data-theme is set and system prefers light */
+:root:not([data-theme]) {
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef1f7;
+  --color-text: #1c2333;
+  --color-text-secondary: #55617a;
+  --color-muted: #8a93a8;
+  --color-border: #e2e7f0;
+  --color-border-strong: #cdd5e1;
+
+  color-scheme: light;
+}

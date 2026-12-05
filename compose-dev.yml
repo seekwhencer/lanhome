@@ -1,0 +1,22 @@
+name: lanhome-dev
+
+services:
+  home_server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    image: lanhome_server-dev
+    container_name: lanhome_server-dev
+    restart: unless-stopped
+    working_dir: /app/server
+    command: npm run dev
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - /app/server/node_modules
+      - /app/frontend/node_modules
+    ports:
+      - "${SERVER_PORT}:${SERVER_PORT}"
+    environment:
+      - NODE_ENV=development
+      - SERVER_PORT=${SERVER_PORT}

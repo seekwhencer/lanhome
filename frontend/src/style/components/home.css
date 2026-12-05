@@ -1,0 +1,229 @@
+.home {
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) var(--space-12);
+}
+
+.home__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.home__title {
+  font-size: var(--fs-xl);
+}
+
+.home__header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.home__add-btn {
+  white-space: nowrap;
+}
+
+.home__conn {
+  position: absolute;
+  top:var(--space-4); 
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.home__conn--open {
+  color: var(--color-success);
+}
+
+.home__conn--connecting {
+  color: var(--color-muted);
+}
+
+.home__conn--closed {
+  color: var(--color-error);
+}
+
+.home__error {
+  color: var(--color-error);
+  background: color-mix(in srgb, var(--color-error) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-error) 40%, transparent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.home__tree {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.home__empty {
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-10) var(--space-6);
+  text-align: center;
+  color: var(--color-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.home__empty p {
+  margin: 0;
+}
+
+.home-link {
+  display: flex;
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.home-link__head {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 100%;
+  min-width: 150px;
+  min-height: 120px;
+  padding: var(--space-3) var(--space-2);
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: default;
+  transition: background-color 120ms ease;
+  background-color: transparent;
+}
+
+button.home-link__head,
+a.home-link__head {
+  cursor: pointer;
+}
+
+button.home-link__head:hover,
+a.home-link__head:hover {
+  
+}
+
+.home-link__chevron {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+button.home-link__head:hover .home-link__chevron,
+a.home-link__head:hover .home-link__chevron {
+  color: var(--color-primary);
+}
+
+.home-link__icon {
+  color: var(--color-text);
+  width: 50px;
+  height: 50px;
+
+}
+
+.home-link--has-children > .home-link__head .home-link__icon {
+  
+}
+
+.home-link__label {
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+a.home-link__label:hover {
+  color: var(--color-primary);
+}
+
+.home-link__status {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-unknown);
+}
+
+.home-link:has(.sortable-handle) .home-link__status {
+  top: 36px;
+}
+
+.home-link__status--up {
+  color: var(--color-success);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-success) 50%, transparent));
+}
+
+.home-link__status--down {
+  color: var(--color-error);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-error) 50%, transparent));
+}
+
+.home-link__status--unknown {
+  color: var(--color-muted);
+}
+
+.home-link__children {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  background: color-mix(in srgb, var(--color-surface-alt) 45%, transparent);
+}
+
+.home-link__children .home-link {
+}
+
+.home-link__actions {
+  position: absolute;
+  top: 81px;
+  display: inline-flex;
+  gap: var(--space-1);
+  width: 100%;
+  justify-content: center;
+  background-color: var(--color-primary-hover);
+  padding: var(--space-1);
+}
+
+@media (max-width: 720px) {
+  .home-link__children {
+    padding: var(--space-2);
+  }
+}

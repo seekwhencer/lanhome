@@ -1,0 +1,11 @@
+{
+    "de": {
+        "label": "deutsch",
+        "active": true
+    },
+    "en": {
+        "label": "english",
+        "active": true,
+        "default": true
+    }
+}
